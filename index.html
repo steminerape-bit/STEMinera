@@ -75,7 +75,10 @@ let L="es";const S={q:"",dir:"",area:"",pais:"",mod:"",reg:"",tipo:"",est:""};
 const $=id=>document.getElementById(id);
 const stateOf=c=>{if(!c)return"por";return new Date(c+"T23:59:59")<new Date()?"cerrada":"abierta"};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-function opts(k){const ix={dir:0,area:1,pais:2,mod:4,reg:5,tipo:7}[k];const v=[...new Set([...(OPT[k]||[]),...D.flatMap(r=>(r[ix]||"").split(",").map(x=>x.trim())).filter(Boolean)])];return k==="pais"?v.sort():v}
+const key=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s.\-]/g,"");
+const parts=s=>(s||"").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+const canon=(k,v)=>(OPT[k]||[]).find(o=>key(o)===key(v))||v;
+function opts(k){const ix={dir:0,area:1,pais:2,mod:4,reg:5,tipo:7}[k];const seen=new Map();[...(OPT[k]||[]),...D.flatMap(r=>parts(r[ix]).map(x=>canon(k,x)))].forEach(v=>{if(!seen.has(key(v)))seen.set(key(v),v)});const v=[...seen.values()];return k==="pais"?v.sort():v}
 function build(){const t=T[L];
  $("sub").textContent=t.sub;$("note").textContent=t.note;$("foot").textContent=t.foot;$("reset").textContent=t.reset;
  const sel=(k,lab,vals,lblFn)=>`<label>${lab}<select data-k="${k}"><option value="">${t.all}</option>${vals.map(v=>`<option value="${esc(v)}"${S[k]===v?" selected":""}>${esc(lblFn?lblFn(v):v)}</option>`).join("")}</select></label>`;
@@ -86,11 +89,11 @@ function build(){const t=T[L];
  document.documentElement.lang=L;render()}
 function render(){const t=T[L],q=S.q.trim().toLowerCase();
  const rows=D.map((r,i)=>({dir:r[0],area:r[1],pais:r[2],ciu:r[3],mod:r[4],reg:r[5],emp:r[6],tipo:r[7],cie:r[8],url:r[9],est:stateOf(r[8])}))
- .filter(r=>(!q||r.emp.toLowerCase().includes(q))&&["dir","area","pais","mod","reg","tipo","est"].every(k=>!S[k]||(r[k]||"").split(",").map(x=>x.trim()).includes(S[k])));
+ .filter(r=>(!q||r.emp.toLowerCase().includes(q))&&["dir","area","pais","mod","reg","tipo","est"].every(k=>!S[k]||parts(r[k]).some(x=>key(x)===key(S[k]))));
  const order={abierta:0,por:1,cerrada:2};rows.sort((a,b)=>order[a.est]-order[b.est]);
  $("count").textContent=`${rows.length} ${t.n}`;
  $("list").innerHTML=rows.length?rows.map(r=>{const stl={abierta:t.ab,por:t.po,cerrada:t.ce}[r.est];
-  const chips=[r.dir,...(r.area||"").split(",").map(x=>x.trim()),[r.ciu,r.pais].filter(Boolean).join(", "),r.mod,r.reg,r.tipo&&t[r.tipo]].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+  const chips=[...parts(r.dir).map(x=>canon("dir",x)),...parts(r.area).map(x=>canon("area",x)),[r.ciu,r.pais].filter(Boolean).join(", "),...parts(r.mod).map(x=>canon("mod",x)),...parts(r.reg).map(x=>canon("reg",x)),...parts(r.tipo).map(x=>t[canon("tipo",x)]||x)].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join("");
   return `<article class="job ${r.est}"><div><h2>${esc(r.emp||"—")}</h2><div class="meta">${chips}</div></div><div class="side"><span class="st">${stl}${r.cie?` · ${t.close}: ${r.cie.split("-").reverse().join("/")}`:""}</span><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${t.apply}</a></div></article>`}).join(""):`<div class="empty">${t.none}</div>`}
 document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render()}});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.value;render()}});
