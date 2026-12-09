@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>STEMinera · Oportunidades mineras</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eaf2fc;--card:#fff;--ink:#0f2744;--mut:#5a6b82;--line:#cfdcee;--acc:#1456a8;--acc2:#f28c1e;--ok:#1d7a4a;--no:#c0392b;--wn:#b45f06}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2e;--card:#122640;--ink:#e8f0fb;--mut:#9ab0cc;--line:#26426b;--acc:#6db3ff;--acc2:#ff9a3c;--ok:#5fd09a;--no:#f08a8a;--wn:#ffc266}}
+:root[data-theme="dark"]{--bg:#0b1a2e;--card:#122640;--ink:#e8f0fb;--mut:#9ab0cc;--line:#26426b;--acc:#6db3ff;--acc2:#ff9a3c;--ok:#5fd09a;--no:#f08a8a;--wn:#ffc266}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#0a3a7a,#1a6fd1);border-bottom:6px solid #f28c1e;border-radius:12px;padding:22px 20px 18px}
+h1{margin:0;color:#fff;font:700 clamp(28px,6vw,42px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
+h1 span{color:#ffa94d}
+.sub{margin:6px 0 0;color:#d6e6fb;max-width:52ch}
+.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;cursor:pointer;font:inherit;font-size:14px}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}
+.lang button[aria-pressed="true"]{background:#f28c1e;color:#1b1200;border-color:#f28c1e;font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+select,input{font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+#count{font-weight:600}
+#reset{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;text-decoration:underline}
+.note{font-size:13px;color:var(--wn);margin:0 0 12px}
+.list{display:grid;gap:10px}
+.job{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 14px}
+.job.cerrada{border-left-color:var(--no);opacity:.75}.job.abierta{border-left-color:var(--ok)}
+.job h2{margin:0;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:99px;padding:2px 9px;color:var(--acc)}
+.side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.st{font-size:13px;font-weight:600}.abierta .st{color:var(--ok)}.cerrada .st{color:var(--no)}.por .st{color:var(--wn)}
+.btn{background:var(--acc2);color:#1b1200;text-decoration:none;padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
+footer{margin-top:28px;font-size:12.5px;color:var(--mut)}
+@media(max-width:560px){.job{grid-template-columns:1fr}.side{align-items:flex-start;text-align:left;flex-direction:row;align-items:center;justify-content:space-between}}
+.ck{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--acc2);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:14px;z-index:5}
+.ck button{font:inherit;border-radius:6px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ck button.y{background:var(--acc2);border-color:var(--acc2);color:#1b1200;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>STEM<span>inera</span></h1><p class="sub" id="sub"></p></div>
+ <div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div>
+</header>
+<section class="filters" id="filters"></section>
+<div class="bar"><span id="count"></span><button id="reset"></button></div>
+<p class="note" id="note"></p>
+<div class="list" id="list"></div>
+<footer id="foot"></footer>
+</div>
+<div class="ck" id="ck" hidden><span id="cktxt"></span><button class="y" id="ckY"></button><button id="ckN"></button></div>
+<script>
+const T={
+es:{sub:"Prácticas, trainee y empleos en minería. Filtra y postula directo en el enlace de cada oferta.",q:"Buscar empresa",dir:"Dirigido a",area:"Área",pais:"País",mod:"Modalidad",reg:"Régimen",tipo:"Tipo de empresa",est:"Estado",all:"Todos",n:"oportunidades",reset:"Limpiar filtros",apply:"Postular",ab:"Abierta",ce:"Cerrada",po:"Por confirmar",close:"Cierre",none:"No hay oportunidades con esos filtros. Prueba quitando alguno.",note:"Datos en revisión: algunas ofertas aún no tienen área, país o fecha de cierre. Las cerradas quedan como archivo.",foot:"Las ofertas pertenecen a sus empresas; verifica los requisitos en el enlace original antes de postular.",Directo:"Directo",Contratista:"Contratista"},
+en:{sub:"Internships, trainee programs and mining jobs. Filter and apply through each posting's link.",q:"Search company",dir:"Aimed at",area:"Field",pais:"Country",mod:"Mode",reg:"Rotation",tipo:"Company type",est:"Status",all:"All",n:"opportunities",reset:"Clear filters",apply:"Apply",ab:"Open",ce:"Closed",po:"To be confirmed",close:"Deadline",none:"No opportunities match these filters. Try removing one.",note:"Data under review: some postings still lack a field, country or deadline. Closed ones stay as an archive.",foot:"Postings belong to their companies; check the requirements at the original link before applying.",Directo:"Direct hire",Contratista:"Contractor"},
+pt:{sub:"Estágios, trainee e vagas em mineração. Filtre e candidate-se pelo link de cada vaga.",q:"Buscar empresa",dir:"Direcionado a",area:"Área",pais:"País",mod:"Modalidade",reg:"Regime",tipo:"Tipo de empresa",est:"Status",all:"Todos",n:"oportunidades",reset:"Limpar filtros",apply:"Candidatar-se",ab:"Aberta",ce:"Encerrada",po:"A confirmar",close:"Prazo",none:"Nenhuma oportunidade com esses filtros. Tente remover algum.",note:"Dados em revisão: algumas vagas ainda não têm área, país ou prazo. As encerradas ficam como arquivo.",foot:"As vagas pertencem às empresas; confira os requisitos no link original antes de se candidatar.",Directo:"Direto",Contratista:"Terceirizada"}
+};
+const OPT={dir:["Prácticas pre-profesionales","Prácticas profesionales","Trainee","Profesional","Técnico","Operario"],
+area:["Ing. Química","Ing. Metalúrgica","Ing. de Minas","Ing. de Gestión Minera","Ing. Ambiental","Ing. Civil","Ing. Geológica","Ing. Industrial","Ing. Mecánica","Ing. Mecatrónica","Ing. Electrónica","Ing. Eléctrica","Ing. Geomática y Topografía","Ing. Mecánico-Eléctrica","Ing. de Seguridad","Ing. de Sistemas","Ciencia de Datos","Ing. de Materiales","Ing. Hidráulica y Recursos Hídricos","Ing. Forestal","Química","Física","Matemática y Estadística","Biología","Geografía","Administración","Economía","Contabilidad y Finanzas","Logística y Cadena de Suministro","Derecho","Recursos Humanos y Psicología","Relaciones Comunitarias","Comunicaciones","Salud Ocupacional","Arquitectura","Otras"],
+mod:["Presencial","Virtual","Semipresencial","Régimen atípico","Otro"],reg:["14x7","5x2","10x10","20x10","9x5","Otro"],tipo:["Directo","Contratista"]};
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQNAcJLF_8Lf3xdidZw6kL8SSI2N_qPoeCILF7JW7MC8a5XG5InxP3ycMKreFGruQ/pub?gid=1745162262&single=true&output=csv";
+const GA_ID="G-XXXXXXXXXX"; // pega aquí tu ID de medición de Google Analytics
+let D=[];
+let L="es";const S={q:"",dir:"",area:"",pais:"",mod:"",reg:"",tipo:"",est:""};
+const $=id=>document.getElementById(id);
+const stateOf=c=>{if(!c)return"por";return new Date(c+"T23:59:59")<new Date()?"cerrada":"abierta"};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function opts(k){const ix={dir:0,area:1,pais:2,mod:4,reg:5,tipo:7}[k];const v=[...new Set([...(OPT[k]||[]),...D.map(r=>r[ix]).filter(Boolean)])];return k==="pais"?v.sort():v}
+function build(){const t=T[L];
+ $("sub").textContent=t.sub;$("note").textContent=t.note;$("foot").textContent=t.foot;$("reset").textContent=t.reset;
+ const sel=(k,lab,vals,lblFn)=>`<label>${lab}<select data-k="${k}"><option value="">${t.all}</option>${vals.map(v=>`<option value="${esc(v)}"${S[k]===v?" selected":""}>${esc(lblFn?lblFn(v):v)}</option>`).join("")}</select></label>`;
+ $("filters").innerHTML=`<label>${t.q}<input id="q" type="search" value="${esc(S.q)}"></label>`+
+  sel("dir",t.dir,opts("dir"))+sel("area",t.area,opts("area"))+sel("pais",t.pais,opts("pais"))+sel("mod",t.mod,opts("mod"))+sel("reg",t.reg,opts("reg"))+sel("tipo",t.tipo,opts("tipo"),v=>t[v])+
+  `<label>${t.est}<select data-k="est"><option value="">${t.all}</option>${[["abierta",t.ab],["por",t.po],["cerrada",t.ce]].map(([v,n])=>`<option value="${v}"${S.est===v?" selected":""}>${n}</option>`).join("")}</select></label>`;
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ document.documentElement.lang=L;render()}
+function render(){const t=T[L],q=S.q.trim().toLowerCase();
+ const rows=D.map((r,i)=>({dir:r[0],area:r[1],pais:r[2],ciu:r[3],mod:r[4],reg:r[5],emp:r[6],tipo:r[7],cie:r[8],url:r[9],est:stateOf(r[8])}))
+ .filter(r=>(!q||r.emp.toLowerCase().includes(q))&&["dir","area","pais","mod","reg","tipo","est"].every(k=>!S[k]||r[k]===S[k]));
+ const order={abierta:0,por:1,cerrada:2};rows.sort((a,b)=>order[a.est]-order[b.est]);
+ $("count").textContent=`${rows.length} ${t.n}`;
+ $("list").innerHTML=rows.length?rows.map(r=>{const stl={abierta:t.ab,por:t.po,cerrada:t.ce}[r.est];
+  const chips=[r.dir,r.area,[r.ciu,r.pais].filter(Boolean).join(", "),r.mod,r.reg,r.tipo&&t[r.tipo]].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+  return `<article class="job ${r.est}"><div><h2>${esc(r.emp||"—")}</h2><div class="meta">${chips}</div></div><div class="side"><span class="st">${stl}${r.cie?` · ${t.close}: ${r.cie.split("-").reverse().join("/")}`:""}</span><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${t.apply}</a></div></article>`}).join(""):`<div class="empty">${t.none}</div>`}
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render()}});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.value;render()}});
+document.querySelector(".lang").addEventListener("click",e=>{if(e.target.dataset.l){L=e.target.dataset.l;build()}});
+$("reset").onclick=()=>{Object.keys(S).forEach(k=>S[k]="");build()};
+Object.assign(T.es,{load:"Cargando oportunidades…",err:"No se pudieron cargar las ofertas. Intenta de nuevo más tarde.",ck:"Usamos Google Analytics para contar visitas por país y mejorar STEMinera. ¿Aceptas?",yes:"Aceptar",no:"Rechazar"});
+Object.assign(T.en,{load:"Loading opportunities…",err:"Could not load the postings. Please try again later.",ck:"We use Google Analytics to count visits by country and improve STEMinera. Do you accept?",yes:"Accept",no:"Decline"});
+Object.assign(T.pt,{load:"Carregando oportunidades…",err:"Não foi possível carregar as vagas. Tente novamente mais tarde.",ck:"Usamos o Google Analytics para contar visitas por país e melhorar o STEMinera. Você aceita?",yes:"Aceitar",no:"Recusar"});
+function parseCSV(s){const rows=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];
+ if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&s[i+1]==="\n")i++;r.push(c);rows.push(r);r=[];c=""}else c+=ch}
+ if(c||r.length){r.push(c);rows.push(r)}return rows}
+const norm=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function isoDate(s){s=(s||"").trim();if(!s)return"";let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
+async function load(){$("list").innerHTML=`<div class="empty">${T[L].load}</div>`;
+ try{const res=await fetch(CSV_URL);if(!res.ok)throw 0;const rows=parseCSV(await res.text());
+  const hd=rows[0].map(norm);const ix=n=>hd.indexOf(n);
+  const K=["dirigido a","area","pais","ciudad","modalidad","regimen","empresa","tipo de empresa","fecha de cierre","postular"].map(ix);
+  D=rows.slice(1).map(r=>K.map((k,j)=>{const v=k<0?"":(r[k]||"").trim();return j===8?isoDate(v):v})).filter(r=>r[9]);
+  build()}catch(e){build();$("list").innerHTML=`<div class="empty">${T[L].err}</div>`}}
+function consent(){let v=null;try{v=localStorage.getItem("ga_ok")}catch(e){}
+ if(v==="1")ga();else if(v===null){const b=$("ck");$("cktxt").textContent=T[L].ck;$("ckY").textContent=T[L].yes;$("ckN").textContent=T[L].no;b.hidden=false;
+  const done=x=>{try{localStorage.setItem("ga_ok",x)}catch(e){}b.hidden=true;if(x==="1")ga()};$("ckY").onclick=()=>done("1");$("ckN").onclick=()=>done("0")}}
+function ga(){if(!GA_ID||GA_ID.includes("XXXX")||window.gtag)return;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)}
+document.querySelector(".lang").addEventListener("click",()=>{const b=$("ck");if(!b.hidden){$("cktxt").textContent=T[L].ck;$("ckY").textContent=T[L].yes;$("ckN").textContent=T[L].no}});
+load();consent();
+</script>
+</body>
+</html>
