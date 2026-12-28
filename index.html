@@ -4,124 +4,127 @@
 <meta charset="utf-8">
 <title>STEMinera · Oportunidades mineras</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eaf2fc;--card:#fff;--ink:#0f2744;--mut:#5a6b82;--line:#cfdcee;--acc:#1456a8;--acc2:#f28c1e;--ok:#1d7a4a;--no:#c0392b;--wn:#b45f06}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a2e;--card:#122640;--ink:#e8f0fb;--mut:#9ab0cc;--line:#26426b;--acc:#6db3ff;--acc2:#ff9a3c;--ok:#5fd09a;--no:#f08a8a;--wn:#ffc266}}
-:root[data-theme="dark"]{--bg:#0b1a2e;--card:#122640;--ink:#e8f0fb;--mut:#9ab0cc;--line:#26426b;--acc:#6db3ff;--acc2:#ff9a3c;--ok:#5fd09a;--no:#f08a8a;--wn:#ffc266}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#eaf2fc;--card:#fff;--ink:#0f2744;--mut:#4a5d78;--line:#cfdcee;--acc:#1456a8;--or:#f28c1e;--ic1:#f28c1e;--ic2:#0a3a7a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1a2e;--card:#122640;--ink:#e8f0fb;--mut:#9ab0cc;--line:#26426b;--acc:#6db3ff;--ic2:#9cc7ff}}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#0a3a7a,#1a6fd1);border-bottom:6px solid #f28c1e;border-radius:12px;padding:22px 20px 18px}
-h1{margin:0;color:#fff;font:700 clamp(28px,6vw,42px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.5px}
-h1 span{color:#ffa94d}
-.sub{margin:6px 0 0;color:#d6e6fb;max-width:52ch}
-.lang button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 11px;cursor:pointer;font:inherit;font-size:14px}
-.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}
-.lang button[aria-pressed="true"]{background:#f28c1e;color:#1b1200;border-color:#f28c1e;font-weight:700}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 8px}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 70px}
+.hd{background:linear-gradient(120deg,#0a3a7a,#1a6fd1);border-bottom:6px solid var(--or);border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;color:#fff}
+.hd h1{margin:0;font:700 clamp(30px,6vw,44px)/1 Georgia,serif}.hd h1 span{color:#ffa94d}.hd p{margin:6px 0 0;color:#d6e6fb;max-width:50ch}
+.ic{display:flex;gap:14px;--ic1:#ffa94d;--ic2:#fff}.ic svg{width:54px;height:54px}
+.an{animation:wg 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}.ic svg:nth-child(2){animation-delay:.4s}.ic svg:nth-child(3){animation-delay:.8s}.ic svg:nth-child(4){animation-delay:1.2s}
+@keyframes wg{50%{transform:rotate(6deg) translateY(-3px)}}@media (prefers-reduced-motion:reduce){.an{animation:none}}
+.sy{--p1:var(--ic1);--p2:var(--ic2);--sk:none}
+.lang{display:flex}.lang button{border:1px solid #ffffff88;background:#ffffff22;color:#fff;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}.lang button[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#1b1200;font-weight:700}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.t{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink)}.t.on{outline:3px solid var(--c)}
+.t b{display:block;font-size:30px;line-height:1.1;color:var(--c)}.t span{font-size:13px;color:var(--mut)}.t svg{position:absolute;right:8px;top:8px;width:34px;height:34px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
 select,input{font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
 select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
-#count{font-weight:600}
-#reset{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;text-decoration:underline}
-.note{font-size:13px;color:var(--wn);margin:0 0 12px}
-.list{display:grid;gap:10px}
-.job{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 14px}
-.job.cerrada{border-left-color:var(--no);opacity:.75}.job.abierta{border-left-color:var(--ok)}
-.job h2{margin:0;font-size:18px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{font-size:12.5px;background:color-mix(in srgb,var(--acc) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:99px;padding:2px 9px;color:var(--acc)}
-.side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.st{font-size:13px;font-weight:600}.abierta .st{color:var(--ok)}.cerrada .st{color:var(--no)}.por .st{color:var(--wn)}
-.btn{background:var(--acc2);color:#1b1200;text-decoration:none;padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
-.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
-.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
-footer{margin-top:28px;font-size:12.5px;color:var(--mut)}
-@media(max-width:560px){.job{grid-template-columns:1fr}.side{align-items:flex-start;text-align:left;flex-direction:row;align-items:center;justify-content:space-between}}
-.ck{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--acc2);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:14px;z-index:5}
-.ck button{font:inherit;border-radius:6px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.ck button.y{background:var(--acc2);border-color:var(--acc2);color:#1b1200;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:14px 0}
+#count{font-weight:600}#reset{background:none;border:0;color:var(--acc);cursor:pointer;font:inherit;text-decoration:underline;margin-left:10px}
+.vw{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.vw button{padding:8px 16px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:0;cursor:pointer}.vw button[aria-pressed="true"]{background:#0a3a7a;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+.cd{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cd h2{margin:0;font-size:19px}.sc{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}.mt{font-size:13px;color:var(--mut)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.sd{font-size:13px;font-weight:600;color:var(--c)}
+.btn{background:var(--or);color:#1b1200;text-decoration:none;padding:8px 16px;border-radius:6px;font-weight:700;font-size:14px;white-space:nowrap}
+.tg{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin:0 4px 4px 0}
+.y{background:#fff1cc;color:#6b4300}.b{background:#dcebff;color:#0a3a7a}.o{background:#ffe3cc;color:#8a3f00}.p{background:#e9e1ff;color:#4a2a9a}.g{background:#d9f2e4;color:#14633a}.s{background:#e6ebf2;color:#3b4b61}.tl{background:#d3f1f1;color:#0b5a5c}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}.tb{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;min-width:760px}
+.tb th{background:#0a3a7a;color:#fff;text-align:left;padding:10px}.tb td{padding:10px;border-top:1px solid var(--line);vertical-align:top}
+#map{height:520px;border-radius:12px;border:1px solid var(--line)}
+.pin{background:var(--or);color:#1b1200;border:3px solid #fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px #0006}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}.note{font-size:13px;color:var(--mut);margin:8px 0}
+footer{margin-top:26px;font-size:12.5px;color:var(--mut)}
+.ck{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--or);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:14px;z-index:1000}
+.ck button{font:inherit;border-radius:6px;padding:6px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}.ck button.y2{background:var(--or);border-color:var(--or);color:#1b1200;font-weight:700}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-casco" viewBox="0 0 64 64"><path d="M8 44a24 24 0 0 1 48 0z" fill="var(--p1)" stroke="var(--sk)"/><rect x="4" y="44" width="56" height="8" rx="3" fill="var(--p2)" stroke="var(--sk)"/><rect x="28" y="16" width="8" height="28" fill="var(--p2)" stroke="var(--sk)"/></symbol><symbol id="i-picota" viewBox="0 0 64 64"><rect x="29" y="14" width="6" height="46" rx="3" fill="var(--p2)" stroke="var(--sk)"/><path d="M6 28Q32 -4 58 28L52 30Q32 10 12 30Z" fill="var(--p1)" stroke="var(--sk)"/></symbol><symbol id="i-carro" viewBox="0 0 64 64"><path d="M8 22h48l-6 22H14z" fill="var(--p1)" stroke="var(--sk)"/><circle cx="20" cy="50" r="6" fill="var(--p2)" stroke="var(--sk)"/><circle cx="44" cy="50" r="6" fill="var(--p2)" stroke="var(--sk)"/><path d="M16 22l4-8h24l4 8" fill="var(--p2)" stroke="var(--sk)"/></symbol><symbol id="i-crisol" viewBox="0 0 64 64"><path d="M14 16h36l-6 28H20z" fill="var(--p1)" stroke="var(--sk)"/><path d="M20 44h24l-2 8H22z" fill="var(--p2)" stroke="var(--sk)"/><circle cx="26" cy="58" r="3" fill="var(--p2)"/><circle cx="38" cy="58" r="3" fill="var(--p2)"/><path d="M20 22h24" stroke="var(--p2)" stroke-width="4"/></symbol><symbol id="i-barra" viewBox="0 0 64 64"><path d="M12 38l7-16h26l7 16z" fill="var(--p1)" stroke="var(--sk)"/><path d="M8 38h48v12H8z" fill="var(--p2)" stroke="var(--sk)"/><path d="M26 28h12" stroke="var(--p2)" stroke-width="3"/></symbol><symbol id="i-matraz" viewBox="0 0 64 64"><path d="M26 8h12v16l14 26a5 5 0 0 1-4 8H16a5 5 0 0 1-4-8l14-26z" fill="var(--p1)" stroke="var(--sk)"/><path d="M18 42h28l6 8a4 4 0 0 1-3 6H15a4 4 0 0 1-3-6z" fill="var(--p2)" stroke="var(--sk)"/></symbol><symbol id="i-roca" viewBox="0 0 64 64"><path d="M10 44l8-20 16-8 16 14-4 18-12 8z" fill="var(--p1)" stroke="var(--sk)"/><path d="M18 24l16 10 16-4M34 34l-4 24" fill="none" stroke="var(--p2)" stroke-width="3"/></symbol><symbol id="i-castillo" viewBox="0 0 64 64"><path d="M16 58L28 14h8l12 44" fill="none" stroke="var(--p2)" stroke-width="5"/><circle cx="32" cy="14" r="9" fill="var(--p1)" stroke="var(--sk)"/><path d="M20 44h24M24 30h16" stroke="var(--p2)" stroke-width="4"/></symbol></svg>
 <div class="wrap">
-<header>
- <div><h1>STEM<span>inera</span></h1><p class="sub" id="sub"></p></div>
- <div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div>
-</header>
-<section class="filters" id="filters"></section>
-<div class="bar"><span id="count"></span><button id="reset"></button></div>
-<p class="note" id="note"></p>
-<div class="list" id="list"></div>
+<header class="hd"><div><h1>STEM<span>inera</span></h1><p id="sub"></p></div>
+<div class="ic"><svg viewBox="0 0 64 64" aria-hidden="true" class="an"><use href="#i-casco"/></svg><svg viewBox="0 0 64 64" aria-hidden="true" class="an"><use href="#i-picota"/></svg><svg viewBox="0 0 64 64" aria-hidden="true" class="an"><use href="#i-carro"/></svg><svg viewBox="0 0 64 64" aria-hidden="true" class="an"><use href="#i-castillo"/></svg></div>
+<div class="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></div></header>
+<section class="st" id="st"></section>
+<section class="fl" id="filters"></section>
+<div class="bar"><div><span id="count"></span><button id="reset"></button></div><div class="vw" id="vw" role="group"></div></div>
+<div id="list"></div><div id="tbl" hidden></div><div id="mapw" hidden><div id="map"></div><p class="note" id="mnote"></p></div>
 <footer id="foot"></footer>
 </div>
-<div class="ck" id="ck" hidden><span id="cktxt"></span><button class="y" id="ckY"></button><button id="ckN"></button></div>
+<div class="ck" id="ck" hidden><span id="cktxt"></span><button class="y2" id="ckY"></button><button id="ckN"></button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQNAcJLF_8Lf3xdidZw6kL8SSI2N_qPoeCILF7JW7MC8a5XG5InxP3ycMKreFGruQ/pub?gid=1745162262&single=true&output=csv";
+const GA_ID="G-QWKHY11KSE";
 const T={
-es:{sub:"Prácticas, trainee y empleos en minería. Filtra y postula directo en el enlace de cada oferta.",q:"Buscar empresa",dir:"Dirigido a",area:"Área",pais:"País",mod:"Modalidad",reg:"Régimen",tipo:"Tipo de empresa",est:"Estado",all:"Todos",n:"oportunidades",reset:"Limpiar filtros",apply:"Postular",ab:"Abierta",ce:"Cerrada",po:"Por confirmar",close:"Cierre",none:"No hay oportunidades con esos filtros. Prueba quitando alguno.",note:"Datos en revisión: algunas ofertas aún no tienen área, país o fecha de cierre. Las cerradas quedan como archivo.",foot:"Las ofertas pertenecen a sus empresas; verifica los requisitos en el enlace original antes de postular.",Directo:"Directo",Contratista:"Contratista"},
-en:{sub:"Internships, trainee programs and mining jobs. Filter and apply through each posting's link.",q:"Search company",dir:"Aimed at",area:"Field",pais:"Country",mod:"Mode",reg:"Rotation",tipo:"Company type",est:"Status",all:"All",n:"opportunities",reset:"Clear filters",apply:"Apply",ab:"Open",ce:"Closed",po:"To be confirmed",close:"Deadline",none:"No opportunities match these filters. Try removing one.",note:"Data under review: some postings still lack a field, country or deadline. Closed ones stay as an archive.",foot:"Postings belong to their companies; check the requirements at the original link before applying.",Directo:"Direct hire",Contratista:"Contractor"},
-pt:{sub:"Estágios, trainee e vagas em mineração. Filtre e candidate-se pelo link de cada vaga.",q:"Buscar empresa",dir:"Direcionado a",area:"Área",pais:"País",mod:"Modalidade",reg:"Regime",tipo:"Tipo de empresa",est:"Status",all:"Todos",n:"oportunidades",reset:"Limpar filtros",apply:"Candidatar-se",ab:"Aberta",ce:"Encerrada",po:"A confirmar",close:"Prazo",none:"Nenhuma oportunidade com esses filtros. Tente remover algum.",note:"Dados em revisão: algumas vagas ainda não têm área, país ou prazo. As encerradas ficam como arquivo.",foot:"As vagas pertencem às empresas; confira os requisitos no link original antes de se candidatar.",Directo:"Direto",Contratista:"Terceirizada"}
-};
+es:{sub:"Prácticas, trainee y empleos en minería y metalurgia. Filtra y postula directo en el enlace de cada oferta.",q:"Buscar empresa",dir:"Dirigido a",area:"Área",pais:"País",mod:"Modalidad",reg:"Régimen",tipo:"Tipo de empresa",est:"Estado",all:"Todos",n:"oportunidades",reset:"Limpiar filtros",apply:"Postular",close:"Cierra",closed:"Cerró",opens:"Abre",left:"Faltan {n} días",today:"Cierra hoy",nof:"Sin fecha de cierre",perm:"Convocatoria permanente",tot:"Total",ab:"Abiertas",pr:"Cierran pronto",co:"Continúan abiertas",px:"Próximamente",ce:"Cerradas",sab:"Abierta",spr:"Cierra pronto",sco:"Continúa abierta",spx:"Próximamente",sce:"Cerrada",cards:"Tarjetas",table:"Tabla",map:"Mapa",opp:"Oportunidad",st2:"Estado",none:"No hay oportunidades con esos filtros. Prueba quitando alguno.",load:"Cargando oportunidades…",err:"No se pudieron cargar las ofertas. Intenta de nuevo más tarde.",ck:"Usamos Google Analytics para contar visitas por país y mejorar STEMinera. ¿Aceptas?",yes:"Aceptar",no:"Rechazar",see:"Ver ofertas",nomap:"No se pudo cargar el mapa.",unm:"{n} oferta(s) sin país reconocido no aparecen en el mapa.",foot:"Las ofertas pertenecen a sus empresas; verifica los requisitos en el enlace original antes de postular.",Directo:"Directo",Contratista:"Contratista"},
+en:{sub:"Internships, trainee programs and jobs in mining and metallurgy. Filter and apply through each posting's link.",q:"Search company",dir:"Aimed at",area:"Field",pais:"Country",mod:"Mode",reg:"Rotation",tipo:"Company type",est:"Status",all:"All",n:"opportunities",reset:"Clear filters",apply:"Apply",close:"Closes",closed:"Closed",opens:"Opens",left:"{n} days left",today:"Closes today",nof:"No closing date",perm:"Ongoing call",tot:"Total",ab:"Open",pr:"Closing soon",co:"Still open",px:"Coming soon",ce:"Closed",sab:"Open",spr:"Closing soon",sco:"Still open",spx:"Coming soon",sce:"Closed",cards:"Cards",table:"Table",map:"Map",opp:"Opportunity",st2:"Status",none:"No opportunities match these filters. Try removing one.",load:"Loading opportunities…",err:"Could not load the postings. Please try again later.",ck:"We use Google Analytics to count visits by country and improve STEMinera. Do you accept?",yes:"Accept",no:"Decline",see:"See postings",nomap:"Could not load the map.",unm:"{n} posting(s) without a recognized country are not on the map.",foot:"Postings belong to their companies; check the requirements at the original link before applying.",Directo:"Direct hire",Contratista:"Contractor"},
+pt:{sub:"Estágios, trainee e vagas em mineração e metalurgia. Filtre e candidate-se pelo link de cada vaga.",q:"Buscar empresa",dir:"Direcionado a",area:"Área",pais:"País",mod:"Modalidade",reg:"Regime",tipo:"Tipo de empresa",est:"Status",all:"Todos",n:"oportunidades",reset:"Limpar filtros",apply:"Candidatar-se",close:"Encerra",closed:"Encerrou",opens:"Abre",left:"Faltam {n} dias",today:"Encerra hoje",nof:"Sem data de encerramento",perm:"Chamada permanente",tot:"Total",ab:"Abertas",pr:"Encerram em breve",co:"Continuam abertas",px:"Em breve",ce:"Encerradas",sab:"Aberta",spr:"Encerra em breve",sco:"Continua aberta",spx:"Em breve",sce:"Encerrada",cards:"Cartões",table:"Tabela",map:"Mapa",opp:"Oportunidade",st2:"Status",none:"Nenhuma oportunidade com esses filtros. Tente remover algum.",load:"Carregando oportunidades…",err:"Não foi possível carregar as vagas. Tente novamente mais tarde.",ck:"Usamos o Google Analytics para contar visitas por país e melhorar o STEMinera. Você aceita?",yes:"Aceitar",no:"Recusar",see:"Ver vagas",nomap:"Não foi possível carregar o mapa.",unm:"{n} vaga(s) sem país reconhecido não aparecem no mapa.",foot:"As vagas pertencem às empresas; confira os requisitos no link original antes de se candidatar.",Directo:"Direto",Contratista:"Terceirizada"}};
 const OPT={dir:["Prácticas pre-profesionales","Prácticas profesionales","Trainee","Profesional","Técnico","Operario"],
 area:["Ing. Química","Ing. Metalúrgica","Ing. de Minas","Ing. de Gestión Minera","Ing. Ambiental","Ing. Civil","Ing. Geológica","Ing. Industrial","Ing. Mecánica","Ing. Mecatrónica","Ing. Electrónica","Ing. Eléctrica","Ing. Geomática y Topografía","Ing. Mecánico-Eléctrica","Ing. de Seguridad","Ing. de Sistemas","Ciencia de Datos","Ing. de Materiales","Ing. Hidráulica y Recursos Hídricos","Ing. Forestal","Química","Física","Matemática y Estadística","Biología","Geografía","Administración","Economía","Contabilidad y Finanzas","Logística y Cadena de Suministro","Derecho","Recursos Humanos y Psicología","Relaciones Comunitarias","Comunicaciones","Salud Ocupacional","Arquitectura","Otras"],
 mod:["Presencial","Virtual","Semipresencial","Régimen atípico","Otro"],reg:["14x7","5x2","10x10","20x10","9x5","Otro"],tipo:["Directo","Contratista"]};
-const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQNAcJLF_8Lf3xdidZw6kL8SSI2N_qPoeCILF7JW7MC8a5XG5InxP3ycMKreFGruQ/pub?gid=1745162262&single=true&output=csv";
-const GA_ID="G-QWKHY11KSE"; // pega aquí tu ID de medición de Google Analytics
-let D=[];
-let L="es";const S={q:"",dir:"",area:"",pais:"",mod:"",reg:"",tipo:"",est:""};
+const XY={peru:[-9.2,-75],chile:[-35.7,-71.5],argentina:[-34,-64],brasil:[-14,-51],colombia:[4.6,-74.1],mexico:[23.6,-102.5],ecuador:[-1.8,-78.2],bolivia:[-16.3,-63.6],uruguay:[-32.5,-55.8],paraguay:[-23.4,-58.4],venezuela:[6.4,-66.6],panama:[8.5,-80.8],"costa rica":[9.7,-83.8],guatemala:[15.5,-90.2],honduras:[15.2,-86.2],nicaragua:[12.9,-85.2],"el salvador":[13.8,-88.9],cuba:[21.5,-79],"republica dominicana":[18.7,-70.2],"estados unidos":[39.8,-98.6],canada:[56.1,-106.3],espana:[40.4,-3.7],portugal:[39.4,-8.2],francia:[46.2,2.2],alemania:[51.2,10.4],italia:[41.9,12.6],"reino unido":[54,-2],suecia:[62,15],finlandia:[64,26],noruega:[61,9],polonia:[52,19],china:[35,104],india:[21,78],japon:[36,138],"corea del sur":[36.5,127.8],australia:[-25.3,133.8],sudafrica:[-30.6,22.9],ghana:[7.9,-1],tanzania:[-6.4,34.9],"republica democratica del congo":[-4,22],zambia:[-13.1,27.8],mongolia:[46.9,103.8],indonesia:[-.8,113.9],filipinas:[12.9,121.8],rusia:[61.5,105.3],kazajistan:[48,66.9],turquia:[39,35],marruecos:[31.8,-7.1],"arabia saudita":[23.9,45.1],"emiratos arabes unidos":[23.4,53.8],"papua nueva guinea":[-6.3,143.9],"nueva zelanda":[-40.9,174.9]};
+const EST={abierta:"#1d7a4a",pronto:"#f28c1e",cont:"#0f8b8d",prox:"#6a3fd1",cerr:"#6b7a8f"},ORD=["pronto","abierta","cont","prox","cerr"];
+const TILES=[["","tot","castillo","#0a3a7a"],["abierta","ab","casco","#1d7a4a"],["pronto","pr","picota","#f28c1e"],["cont","co","carro","#0f8b8d"],["prox","px","roca","#6a3fd1"],["cerr","ce","crisol","#6b7a8f"]];
+let D=[],L="es",V="cards",map,grp,ready=false;const S={q:"",dir:"",area:"",pais:"",mod:"",reg:"",tipo:"",est:""};
 const $=id=>document.getElementById(id);
-const stateOf=c=>{if(!c)return"por";return new Date(c+"T23:59:59")<new Date()?"cerrada":"abierta"};
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const key=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\s.\-]/g,"");
+const norm=s=>(s||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const key=s=>norm(s).replace(/[\s.\-]/g,"");
 const parts=s=>(s||"").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
 const canon=(k,v)=>(OPT[k]||[]).find(o=>key(o)===key(v))||v;
-function opts(k){const ix={dir:0,area:1,pais:2,mod:4,reg:5,tipo:7}[k];const seen=new Map();[...(OPT[k]||[]),...D.flatMap(r=>parts(r[ix]).map(x=>canon(k,x)))].forEach(v=>{if(!seen.has(key(v)))seen.set(key(v),v)});const v=[...seen.values()];return k==="pais"?v.sort():v}
-function build(){const t=T[L];
- $("sub").textContent=t.sub;$("note").textContent=t.note;$("foot").textContent=t.foot;$("reset").textContent=t.reset;
- const sel=(k,lab,vals,lblFn)=>`<label>${lab}<select data-k="${k}"><option value="">${t.all}</option>${vals.map(v=>`<option value="${esc(v)}"${S[k]===v?" selected":""}>${esc(lblFn?lblFn(v):v)}</option>`).join("")}</select></label>`;
- $("filters").innerHTML=`<label>${t.q}<input id="q" type="search" value="${esc(S.q)}"></label>`+
-  sel("dir",t.dir,opts("dir"))+sel("area",t.area,opts("area"))+sel("pais",t.pais,opts("pais"))+sel("mod",t.mod,opts("mod"))+sel("reg",t.reg,opts("reg"))+sel("tipo",t.tipo,opts("tipo"),v=>t[v])+
-  `<label>${t.est}<select data-k="est"><option value="">${t.all}</option>${[["abierta",t.ab],["por",t.po],["cerrada",t.ce]].map(([v,n])=>`<option value="${v}"${S.est===v?" selected":""}>${n}</option>`).join("")}</select></label>`;
- document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
- document.documentElement.lang=L;render()}
-function render(){const t=T[L],q=S.q.trim().toLowerCase();
- const rows=D.map((r,i)=>({dir:r[0],area:r[1],pais:r[2],ciu:r[3],mod:r[4],reg:r[5],emp:r[6],tipo:r[7],cie:r[8],url:r[9],est:stateOf(r[8])}))
- .filter(r=>(!q||r.emp.toLowerCase().includes(q))&&["dir","area","pais","mod","reg","tipo","est"].every(k=>!S[k]||parts(r[k]).some(x=>key(x)===key(S[k]))));
- const order={abierta:0,por:1,cerrada:2};rows.sort((a,b)=>order[a.est]-order[b.est]);
+const fmt=d=>d.split("-").reverse().join("/");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function isoDate(s){s=(s||"").trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
+function status(r){const td=iso(new Date());if(r.ape&&r.ape>td)return["prox",0];if(r.cont||!r.cie)return["cont",0];if(r.cie<td)return["cerr",0];const d=Math.round((new Date(r.cie)-new Date(td))/864e5);return[d<=7?"pronto":"abierta",d]}
+function parseCSV(s){const rows=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&s[i+1]==="\n")i++;r.push(c);rows.push(r);r=[];c=""}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+function tc(k,v){const x=key(v);if(k==="dir"){if(x.startsWith("practic"))return"y";if(x==="trainee")return"p";if(x==="profesional")return"g";if(x==="operario")return"o";if(x==="tecnico")return"tl";return"s"}return k==="area"?"b":"s"}
+const tags=(k,s)=>parts(s).map(v=>canon(k,v)).map(v=>`<span class="tg ${tc(k,v)}">${esc(k==="tipo"?(T[L][v]||v):v)}</span>`).join("");
+const ico=n=>`<svg viewBox="0 0 64 64" aria-hidden="true" class="sy"><use href="#i-${n}"/></svg>`;
+function opts(k){const ix={dir:"dir",area:"area",pais:"pais",mod:"mod",reg:"reg",tipo:"tipo"}[k];const seen=new Map();[...(OPT[k]||[]),...D.flatMap(r=>parts(r[ix]).map(x=>canon(k,x)))].forEach(v=>{if(!seen.has(key(v)))seen.set(key(v),v)});const v=[...seen.values()];return k==="pais"?v.sort():v}
+const base=()=>{const q=norm(S.q);return D.filter(r=>(!q||norm(r.emp).includes(q))&&["dir","area","pais","mod","reg","tipo"].every(k=>!S[k]||parts(r[k]).some(x=>key(x)===key(S[k]))))};
+function stLbl(r){const t=T[L];return{abierta:t.sab,pronto:t.spr,cont:t.sco,prox:t.spx,cerr:t.sce}[r.est]}
+function stTxt(r){const t=T[L];if(r.est==="abierta")return`${t.close} ${fmt(r.cie)}`;if(r.est==="pronto")return r.dias?t.left.replace("{n}",r.dias):t.today;if(r.est==="cont")return r.cie?`${t.close} ${fmt(r.cie)}`:(r.cont?t.perm:t.nof);if(r.est==="prox")return`${t.opens} ${fmt(r.ape)}`;return`${t.closed} ${fmt(r.cie)}`}
+const loc=r=>esc([r.ciu,r.pais].filter(Boolean).join(", "));
+const card=r=>`<article class="cd" style="--c:${EST[r.est]}"><span class="sc">${stLbl(r)}</span><h2>${esc(r.emp||"—")}</h2><div>${tags("dir",r.dir)}${tags("area",r.area)}</div><div>${tags("mod",r.mod)}${tags("reg",r.reg)}${tags("tipo",r.tipo)}</div><div class="mt">${loc(r)}</div><div class="ft"><span class="sd">${stTxt(r)}</span><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${T[L].apply}</a></div></article>`;
+const row=r=>`<tr><td><b>${esc(r.emp||"—")}</b><br>${tags("dir",r.dir)}</td><td>${tags("area",r.area)}</td><td>${loc(r)}</td><td>${tags("mod",r.mod)}${tags("reg",r.reg)}</td><td style="color:${EST[r.est]};font-weight:600">${stLbl(r)}<br><span class="mt">${stTxt(r)}</span></td><td><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${T[L].apply}</a></td></tr>`;
+function build(){const t=T[L];$("sub").textContent=t.sub;$("foot").textContent=t.foot;$("reset").textContent=t.reset;
+ const sel=(k,lab,vals,fn)=>`<label>${lab}<select data-k="${k}"><option value="">${t.all}</option>${vals.map(v=>`<option value="${esc(v)}"${S[k]===v?" selected":""}>${esc(fn?fn(v):v)}</option>`).join("")}</select></label>`;
+ $("filters").innerHTML=`<label>${t.q}<input id="q" type="search" value="${esc(S.q)}"></label>`+sel("dir",t.dir,opts("dir"))+sel("area",t.area,opts("area"))+sel("pais",t.pais,opts("pais"))+sel("mod",t.mod,opts("mod"))+sel("reg",t.reg,opts("reg"))+sel("tipo",t.tipo,opts("tipo"),v=>t[v]||v)+`<label>${t.est}<select data-k="est"><option value="">${t.all}</option>${ORD.map(e=>`<option value="${e}"${S.est===e?" selected":""}>${stLbl({est:e})}</option>`).join("")}</select></label>`;
+ $("vw").innerHTML=[["cards",t.cards],["table",t.table],["map",t.map]].map(([v,n])=>`<button data-v="${v}" aria-pressed="${V===v}">${n}</button>`).join("");
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));document.documentElement.lang=L;render()}
+function render(){const t=T[L],b=base(),rows=b.filter(r=>!S.est||r.est===S.est).sort((a,c)=>ORD.indexOf(a.est)-ORD.indexOf(c.est));
+ $("st").innerHTML=TILES.map(([e,k,i,c])=>`<button class="t${S.est===e&&e?" on":""}" data-e="${e}" style="--c:${c}">${ico(i)}<b>${e?b.filter(r=>r.est===e).length:b.length}</b><span>${k==="tot"?t.tot:t[k]}</span></button>`).join("");
  $("count").textContent=`${rows.length} ${t.n}`;
- $("list").innerHTML=rows.length?rows.map(r=>{const stl={abierta:t.ab,por:t.po,cerrada:t.ce}[r.est];
-  const chips=[...parts(r.dir).map(x=>canon("dir",x)),...parts(r.area).map(x=>canon("area",x)),[r.ciu,r.pais].filter(Boolean).join(", "),...parts(r.mod).map(x=>canon("mod",x)),...parts(r.reg).map(x=>canon("reg",x)),...parts(r.tipo).map(x=>t[canon("tipo",x)]||x)].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join("");
-  return `<article class="job ${r.est}"><div><h2>${esc(r.emp||"—")}</h2><div class="meta">${chips}</div></div><div class="side"><span class="st">${stl}${r.cie?` · ${t.close}: ${r.cie.split("-").reverse().join("/")}`:""}</span><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${t.apply}</a></div></article>`}).join(""):`<div class="empty">${t.none}</div>`}
+ const ld=!ready;$("list").hidden=V!=="cards";$("tbl").hidden=V!=="table";$("mapw").hidden=V!=="map";
+ const empty=`<div class="empty">${ld?t.load:t.none}</div>`;
+ $("list").innerHTML=rows.length?`<div class="grid">${rows.map(card).join("")}</div>`:empty;
+ $("tbl").innerHTML=rows.length?`<div class="tw"><table class="tb"><thead><tr><th>${t.opp}</th><th>${t.area}</th><th>${t.pais}</th><th>${t.mod} / ${t.reg}</th><th>${t.st2}</th><th></th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>`:empty;
+ if(V==="map")drawMap(rows)}
+function drawMap(rows){const t=T[L];if(!window.L){$("map").innerHTML=`<div class="empty">${t.nomap}</div>`;return}
+ if(!map){map=L.map("map",{worldCopyJump:true}).setView([10,-30],2);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:8,attribution:"© OpenStreetMap"}).addTo(map);grp=L.layerGroup().addTo(map)}
+ grp.clearLayers();const by={};let un=0;rows.forEach(r=>{const ps=parts(r.pais).filter(p=>XY[norm(p)]);if(!ps.length)un++;ps.forEach(p=>{(by[norm(p)]=by[norm(p)]||{n:p,rs:[]}).rs.push(r)})});
+ const pts=[];Object.entries(by).forEach(([k,o])=>{const c=XY[k];pts.push(c);L.marker(c,{icon:L.divIcon({className:"",html:`<div class="pin">${o.rs.length}</div>`,iconSize:[34,34]})}).bindPopup(`<b>${esc(o.n)}</b><br>${o.rs.slice(0,6).map(r=>esc(r.emp||"—")).join("<br>")}<br><a href="#" data-go="${esc(o.n)}">${t.see}</a>`).addTo(grp)});
+ $("mnote").textContent=un?t.unm.replace("{n}",un):"";
+ setTimeout(()=>{map.invalidateSize();if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:4})},60)}
+async function load(){render();try{const res=await fetch(CSV_URL);if(!res.ok)throw 0;const rows=parseCSV(await res.text());const hd=rows[0].map(norm);
+ D=rows.slice(1).map(r=>{const g=n=>{const k=hd.indexOf(n);return k<0?"":(r[k]||"").trim()},raw=g("fecha de cierre");const o={dir:g("dirigido a"),area:g("area"),pais:g("pais"),ciu:g("ciudad"),mod:g("modalidad"),reg:g("regimen"),emp:g("empresa"),tipo:g("tipo de empresa"),cie:isoDate(raw),cont:norm(raw).startsWith("contin"),ape:isoDate(g("fecha de apertura")),url:g("postular")};[o.est,o.dias]=status(o);return o}).filter(o=>o.url);
+ ready=true;build()}catch(e){$("list").innerHTML=`<div class="empty">${T[L].err}</div>`}}
 document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render()}});
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.value;render()}});
-document.querySelector(".lang").addEventListener("click",e=>{if(e.target.dataset.l){L=e.target.dataset.l;build()}});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-l],[data-v],[data-e],[data-go]");if(!x)return;
+ if(x.dataset.l){L=x.dataset.l;build();ckTxt()}else if(x.dataset.v){V=x.dataset.v;build()}else if(x.dataset.e!==undefined){S.est=S.est===x.dataset.e?"":x.dataset.e;build()}else if(x.dataset.go){e.preventDefault();S.pais=x.dataset.go;V="cards";build();window.scrollTo(0,0)}});
 $("reset").onclick=()=>{Object.keys(S).forEach(k=>S[k]="");build()};
-Object.assign(T.es,{load:"Cargando oportunidades…",err:"No se pudieron cargar las ofertas. Intenta de nuevo más tarde.",ck:"Usamos Google Analytics para contar visitas por país y mejorar STEMinera. ¿Aceptas?",yes:"Aceptar",no:"Rechazar"});
-Object.assign(T.en,{load:"Loading opportunities…",err:"Could not load the postings. Please try again later.",ck:"We use Google Analytics to count visits by country and improve STEMinera. Do you accept?",yes:"Accept",no:"Decline"});
-Object.assign(T.pt,{load:"Carregando oportunidades…",err:"Não foi possível carregar as vagas. Tente novamente mais tarde.",ck:"Usamos o Google Analytics para contar visitas por país e melhorar o STEMinera. Você aceita?",yes:"Aceitar",no:"Recusar"});
-function parseCSV(s){const rows=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];
- if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
- else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&s[i+1]==="\n")i++;r.push(c);rows.push(r);r=[];c=""}else c+=ch}
- if(c||r.length){r.push(c);rows.push(r)}return rows}
-const norm=s=>s.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-function isoDate(s){s=(s||"").trim();if(!s)return"";let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];
- m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:""}
-async function load(){$("list").innerHTML=`<div class="empty">${T[L].load}</div>`;
- try{const res=await fetch(CSV_URL);if(!res.ok)throw 0;const rows=parseCSV(await res.text());
-  const hd=rows[0].map(norm);const ix=n=>hd.indexOf(n);
-  const K=["dirigido a","area","pais","ciudad","modalidad","regimen","empresa","tipo de empresa","fecha de cierre","postular"].map(ix);
-  D=rows.slice(1).map(r=>K.map((k,j)=>{const v=k<0?"":(r[k]||"").trim();return j===8?isoDate(v):v})).filter(r=>r[9]);
-  build()}catch(e){build();$("list").innerHTML=`<div class="empty">${T[L].err}</div>`}}
-function consent(){let v=null;try{v=localStorage.getItem("ga_ok")}catch(e){}
- if(v==="1")ga();else if(v===null){const b=$("ck");$("cktxt").textContent=T[L].ck;$("ckY").textContent=T[L].yes;$("ckN").textContent=T[L].no;b.hidden=false;
-  const done=x=>{try{localStorage.setItem("ga_ok",x)}catch(e){}b.hidden=true;if(x==="1")ga()};$("ckY").onclick=()=>done("1");$("ckN").onclick=()=>done("0")}}
-function ga(){if(!GA_ID||GA_ID.includes("XXXX")||window.gtag)return;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
- window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)}
-document.querySelector(".lang").addEventListener("click",()=>{const b=$("ck");if(!b.hidden){$("cktxt").textContent=T[L].ck;$("ckY").textContent=T[L].yes;$("ckN").textContent=T[L].no}});
-load();consent();
+function ckTxt(){$("cktxt").textContent=T[L].ck;$("ckY").textContent=T[L].yes;$("ckN").textContent=T[L].no}
+function consent(){let v=null;try{v=localStorage.getItem("ga_ok")}catch(e){}if(v==="1")ga();else if(v===null){ckTxt();$("ck").hidden=false;const done=x=>{try{localStorage.setItem("ga_ok",x)}catch(e){}$("ck").hidden=true;if(x==="1")ga()};$("ckY").onclick=()=>done("1");$("ckN").onclick=()=>done("0")}}
+function ga(){if(!GA_ID||GA_ID.includes("XXXX")||window.gtag)return;const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)}
+build();load();consent();
 </script>
 </body>
 </html>
